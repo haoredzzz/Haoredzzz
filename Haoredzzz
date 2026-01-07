@@ -1,0 +1,297 @@
+--[[ 
+    haoredzzz - HUB (COLOR TOGGLE UPDATED)
+--]]
+
+local UIS = game:GetService("UserInputService")
+local Player = game.Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+local HttpService = game:GetService("HttpService")
+local RunService = game:GetService("RunService")
+
+-- Xóa bản cũ
+if PlayerGui:FindFirstChild("haoredzzz_Full_Final") then
+    PlayerGui["haoredzzz_Full_Final"]:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "haoredzzz_Full_Final"
+ScreenGui.Parent = PlayerGui
+ScreenGui.ResetOnSpawn = false
+
+-- HÀM KÉO THẢ
+local function MakeDraggable(obj)
+    local dragging, dragInput, dragStart, startPos
+    obj.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = obj.Position
+        end
+    end)
+    obj.InputChanged:Connect(function(input)
+        if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            local delta = input.Position - dragStart
+            obj.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+    UIS.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = false
+        end
+    end)
+end
+
+-- MENU CHÍNH
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0, 420, 0, 280)
+Main.Position = UDim2.new(0.5, -210, 0.5, -140)
+Main.BackgroundColor3 = Color3.fromRGB(15, 0, 0)
+Main.Visible = true
+Main.Active = true
+Main.Parent = ScreenGui
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 10)
+Instance.new("UIStroke", Main).Color = Color3.fromRGB(255, 0, 0)
+MakeDraggable(Main)
+
+-- NÚT MỞ
+local Toggle = Instance.new("ImageButton")
+Toggle.Size = UDim2.new(0, 60, 0, 60)
+Toggle.Position = UDim2.new(0, 15, 0.5, -30)
+Toggle.Image = "rbxassetid://15623000552" 
+Toggle.Active = true
+Toggle.Parent = ScreenGui
+Instance.new("UICorner", Toggle).CornerRadius = UDim.new(1, 0)
+MakeDraggable(Toggle)
+
+Toggle.MouseButton1Click:Connect(function() 
+    Main.Visible = not Main.Visible 
+end)
+
+-- TIÊU ĐỀ
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.BackgroundTransparency = 1
+Title.Text = "haoredzzz - HUB"
+Title.TextColor3 = Color3.fromRGB(255, 0, 0)
+Title.TextSize = 22
+Title.Font = Enum.Font.GothamBold
+Title.Parent = Main
+
+-- BỐ CỤC TABS
+local Left = Instance.new("Frame")
+Left.Size = UDim2.new(0, 100, 0, 230)
+Left.Position = UDim2.new(0, 10, 0, 40)
+Left.BackgroundColor3 = Color3.fromRGB(40, 0, 0)
+Left.Parent = Main
+Instance.new("UIListLayout", Left).Padding = UDim.new(0, 5)
+
+local Right = Instance.new("Frame")
+Right.Size = UDim2.new(0, 290, 0, 230)
+Right.Position = UDim2.new(0, 120, 0, 40)
+Right.BackgroundColor3 = Color3.fromRGB(25, 5, 5)
+Right.Parent = Main
+
+local pages = {}
+local function NewTab(txt)
+    local p = Instance.new("ScrollingFrame")
+    p.Size = UDim2.new(1, 0, 1, 0)
+    p.BackgroundTransparency = 1
+    p.Visible = false
+    p.ScrollBarThickness = 2
+    p.Parent = Right
+    table.insert(pages, p)
+
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0.9, 0, 0, 35)
+    b.Text = txt
+    b.Font = Enum.Font.GothamBold
+    b.TextColor3 = Color3.fromRGB(255, 255, 255)
+    b.BackgroundColor3 = Color3.fromRGB(100, 0, 0)
+    b.Parent = Left
+    b.MouseButton1Click:Connect(function()
+        for _, v in pairs(pages) do v.Visible = false end
+        p.Visible = true
+    end)
+    return p
+end
+
+-- KHỞI TẠO TABS
+local T1 = NewTab("main")
+local T2 = NewTab("playy")
+local T3 = NewTab("Hình ảnh")
+local T4 = NewTab("khác")
+local T5 = NewTab("home")
+
+for i=1, 4 do
+    local grid = Instance.new("UIGridLayout", pages[i])
+    grid.CellSize = UDim2.new(0, 85, 0, 65)
+end
+pages[5].Visible = true
+
+-- --- TAB: home ---
+local function SetHome()
+    local home = T5
+    local AvatarImage = Instance.new("ImageLabel")
+    AvatarImage.Size = UDim2.new(0, 100, 0, 100)
+    AvatarImage.Position = UDim2.new(0, 5, 0, 10)
+    AvatarImage.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    AvatarImage.Image = "rbxthumb://type=AvatarHeadShot&id="..Player.UserId.."&w=150&h=150"
+    AvatarImage.Parent = home
+    Instance.new("UIStroke", AvatarImage).Color = Color3.fromRGB(255, 0, 0)
+
+    local Welcome = Instance.new("TextLabel")
+    Welcome.Size = UDim2.new(0, 100, 0, 40)
+    Welcome.Position = UDim2.new(0, 5, 0, 115)
+    Welcome.BackgroundTransparency = 1
+    Welcome.Text = "hello sigma🤑🤑\n"..Player.Name
+    Welcome.TextColor3 = Color3.new(1, 1, 1)
+    Welcome.TextSize = 14
+    Welcome.Font = Enum.Font.GothamBold
+    Welcome.Parent = home
+
+    local InfoList = Instance.new("Frame")
+    InfoList.Size = UDim2.new(0, 170, 0, 200)
+    InfoList.Position = UDim2.new(0, 115, 0, 10)
+    InfoList.BackgroundTransparency = 1
+    InfoList.Parent = home
+
+    local function AddInfo(label, val)
+        local l = Instance.new("TextLabel")
+        l.Size = UDim2.new(1, 0, 0, 20)
+        l.BackgroundTransparency = 1
+        l.Text = label .. ": " .. val
+        l.TextColor3 = Color3.new(1, 1, 1)
+        l.TextSize = 13
+        l.Font = Enum.Font.SourceSans
+        l.TextXAlignment = Enum.TextXAlignment.Left
+        l.Parent = InfoList
+    end
+
+    local ipData = {["query"]="Loading...", ["country"]="Vietnam", ["city"]="Unknown"}
+    pcall(function()
+        local response = game:HttpGet("http://ip-api.com/json/")
+        ipData = HttpService:JSONDecode(response)
+    end)
+
+    AddInfo("Username", Player.Name)
+    AddInfo("User ID", tostring(Player.UserId))
+    AddInfo("Account Age", tostring(Player.AccountAge) .. " days")
+    AddInfo("IP Address", ipData.query or "N/A")
+    AddInfo("Country", ipData.country or "N/A")
+    AddInfo("City", ipData.city or "N/A")
+    Instance.new("UIListLayout", InfoList).Padding = UDim.new(0, 2)
+end
+SetHome()
+
+-- HÀM THÊM NÚT
+local function AddBtn(pg, txt, call)
+    local b = Instance.new("TextButton")
+    b.Text = txt
+    b.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+    b.TextColor3 = Color3.new(1, 1, 1)
+    b.Parent = pg
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 6)
+    b.MouseButton1Click:Connect(function()
+        call(b) -- Gửi chính cái nút vào hàm call để đổi màu
+    end)
+    return b
+end
+
+-- --- TAB 1: main ---
+AddBtn(T1, "anti lag", function() 
+    for _, v in pairs(game:GetDescendants()) do
+        if v:IsA("BasePart") then v.Material = Enum.Material.Plastic v.Reflectance = 0 end
+        if v:IsA("Decal") then v.Transparency = 1 end
+    end
+end)
+AddBtn(T1, "anti AFK", function() print("Anti AFK ON") end)
+AddBtn(T1, "reset", function() Player.Character:BreakJoints() end)
+AddBtn(T1, "Jump", function() 
+    game:GetService("UserInputService").JumpRequest:connect(function()
+        local h = Player.Character:FindFirstChildOfClass('Humanoid')
+        if h then h:ChangeState("Jumping") end
+    end)
+end)
+AddBtn(T1, "Server Hop", function() end)
+AddBtn(T1, "rejoin", function() game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId, Player) end)
+AddBtn(T1, "Fixlag Gui", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/TurboLite/Script/main/FixLag.lua"))() end)
+AddBtn(T1, "fixlag v2", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/nonghuynh935-sys/HauDzZ/refs/heads/main/fix%20lag.txt"))() end)
+AddBtn(T1, "anti ban", function()
+    local Y; Y = hookmetamethod(game,"__namecall",function(self,...)
+      if getnamecallmethod() == "FireServer" and self.Name == "ReportAbuse" then return nil end  
+      return Y(self,...)
+    end)
+end)
+
+-- --- TAB 2: playy ---
+AddBtn(T2, "Fly v3", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt"))() end)
+
+-- Script 2: ESP (CÓ ĐỔI MÀU NÚT)
+_G.ESP_Enabled = false
+AddBtn(T2, "esp gui", function(btn) 
+    _G.ESP_Enabled = not _G.ESP_Enabled
+    
+    -- Đổi màu nút khi bật/tắt
+    btn.BackgroundColor3 = _G.ESP_Enabled and Color3.fromRGB(0, 150, 0) or Color3.fromRGB(150, 0, 0)
+
+    if not _G.ESP_Enabled then
+        for _, v in pairs(game.CoreGui:GetChildren()) do if v:IsA("Drawing") then v:Remove() end end
+        return
+    end
+
+    local function CreateESP(p)
+        local Box = Drawing.new("Square")
+        Box.Visible = false; Box.Color = Color3.fromRGB(0, 255, 0); Box.Thickness = 1; Box.Transparency = 1; Box.Filled = false
+        local Tracer = Drawing.new("Line")
+        Tracer.Visible = false; Tracer.Color = Color3.fromRGB(0, 255, 0); Tracer.Thickness = 1; Tracer.Transparency = 1
+        local c; c = RunService.RenderStepped:Connect(function()
+            if _G.ESP_Enabled and p.Character and p.Character:FindFirstChild("HumanoidRootPart") and p ~= Player then
+                local pos, onScreen = workspace.CurrentCamera:WorldToViewportPoint(p.Character.HumanoidRootPart.Position)
+                if onScreen then
+                    local size = (workspace.CurrentCamera:WorldToViewportPoint(p.Character.HumanoidRootPart.Position - Vector3.new(0, 3, 0)).Y - workspace.CurrentCamera:WorldToViewportPoint(p.Character.HumanoidRootPart.Position + Vector3.new(0, 2.6, 0)).Y)
+                    Box.Size = Vector2.new(size/2, size); Box.Position = Vector2.new(pos.X - size/4, pos.Y - size/2); Box.Visible = true
+                    Tracer.From = Vector2.new(workspace.CurrentCamera.ViewportSize.X/2, workspace.CurrentCamera.ViewportSize.Y); Tracer.To = Vector2.new(pos.X, pos.Y + size/2); Tracer.Visible = true
+                else Box.Visible = false; Tracer.Visible = false end
+            else
+                Box.Visible = false; Tracer.Visible = false
+                if not _G.ESP_Enabled then Box:Remove(); Tracer:Remove(); c:Disconnect() end
+            end
+        end)
+    end
+    for _, v in pairs(game.Players:GetPlayers()) do if v ~= Player then CreateESP(v) end end
+end)
+
+AddBtn(T2, "emote gui", function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-7yd7-I-Emote-Script-48024"))() end)
+
+-- Script 4: NOCLIP (CÓ ĐỔI MÀU NÚT)
+_G.Noclip = false
+AddBtn(T2, "no clip", function(btn) 
+    _G.Noclip = not _G.Noclip
+    
+    -- Đổi màu nút khi bật/tắt
+    btn.BackgroundColor3 = _G.Noclip and Color3.fromRGB(0, 150, 0) or Color3.fromRGB(150, 0, 0)
+
+    if not _G.Noclip and Player.Character then
+        for _, v in pairs(Player.Character:GetDescendants()) do
+            if v:IsA("BasePart") then v.CanCollide = true end
+        end
+    end
+end)
+
+RunService.Stepped:Connect(function()
+    if _G.Noclip and Player.Character then
+        for _, v in pairs(Player.Character:GetDescendants()) do
+            if v:IsA("BasePart") then v.CanCollide = false end
+        end
+    end
+end)
+
+AddBtn(T2, "Soc Lo🐿🥛", function()
+    loadstring(game:HttpGet("https://pastefy.app/wa3v2Vgm/raw"))("Spider Script")
+end)
+
+AddBtn(T2, "aim bot", function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Aimbot-Mobile-34677"))()
+end)
+
+print("haoredzzz HUB: Toggle color buttons (Green for ON) updated!")
